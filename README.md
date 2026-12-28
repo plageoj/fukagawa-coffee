@@ -7,6 +7,8 @@ Stock and order manager for Fukagawa Coffee Co.,Ltd. (and others)
 
 This project is built with Angular and Firebase.
 
+See the [contribution guide (日本語)](.github/CONTRIBUTING.md) to report a bug, propose a feature or open a pull request.
+
 ## Requirements
 
 ### Required
@@ -68,7 +70,7 @@ Run `ng build` or `npm run build` to build the project. The build artifacts will
 
 ## Deploy
 
-This application is hosted on Firebase hosting. Merging any pull requests into `master` branch will trigger an automatic deployment.
+This application is hosted on Firebase Hosting. Merging a pull request into `main` triggers an automatic deployment.
 
 Manual deployment is also available for approved firebase project members only, via `ng deploy` or `npm run deploy` (requires global firebase-tools installation) command.
 
