@@ -3,7 +3,7 @@
     <mat-grid-list [cols]="columns" rowHeight="9em">
       @for (item of itemList; track item) {
         <mat-grid-tile
-          [ngClass]="{ low: item.total < item.notifyCount }"
+          [class.low]="item.total < item.notifyCount"
           (click)="selectItem(item)"
           (keydown.enter)="selectItem(item)"
           (keydown.space)="selectItem(item); $event.preventDefault()"

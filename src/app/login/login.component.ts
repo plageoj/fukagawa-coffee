@@ -1,7 +1,7 @@
 import {
   AfterViewInit,
   Component,
-  ViewChild,
+  viewChild,
   ChangeDetectionStrategy,
 } from '@angular/core';
 import {
@@ -33,15 +33,16 @@ import { LoginByPhoneComponent } from './login-by-phone/login-by-phone.component
 export class LoginComponent implements AfterViewInit {
   private readonly lastLoginMethodIndexKey =
     'fukagawa-coffee.login.lastLoginMethodIndex';
-  @ViewChild('tabGroup') tabGroup?: MatTabGroup;
+  readonly tabGroup = viewChild<MatTabGroup>('tabGroup');
 
   ngAfterViewInit(): void {
-    if (!this.tabGroup) return;
+    const tabGroup = this.tabGroup();
+    if (!tabGroup) return;
 
     const index = Number(
       localStorage.getItem(this.lastLoginMethodIndexKey) ?? 0,
     );
-    this.tabGroup.selectedIndex = index;
+    tabGroup.selectedIndex = index;
   }
 
   setLastLoginMethodIndex(index: number) {

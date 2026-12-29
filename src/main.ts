@@ -3,7 +3,7 @@ import {
   importProvidersFrom,
   provideZonelessChangeDetection,
 } from '@angular/core';
-import { bootstrapApplication, BrowserModule } from '@angular/platform-browser';
+import { bootstrapApplication } from '@angular/platform-browser';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
@@ -17,7 +17,7 @@ import {
   TitleStrategy,
   withComponentInputBinding,
 } from '@angular/router';
-import { ServiceWorkerModule } from '@angular/service-worker';
+import { provideServiceWorker } from '@angular/service-worker';
 import { routes } from './app/app-routing';
 import { AppComponent } from './app/app.component';
 import {
@@ -36,11 +36,10 @@ if (environment.production) {
 bootstrapApplication(AppComponent, {
   providers: [
     provideZonelessChangeDetection(),
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: environment.production,
+    }),
     importProvidersFrom(
-      BrowserModule,
-      ServiceWorkerModule.register('ngsw-worker.js', {
-        enabled: environment.production,
-      }),
       MatButtonModule,
       MatIconModule,
       MatListModule,

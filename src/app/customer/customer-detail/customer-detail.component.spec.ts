@@ -5,8 +5,12 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { MatButtonHarness } from '@angular/material/button/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import {
+  ActivatedRoute,
+  convertToParamMap,
+  provideRouter,
+  Router,
+} from '@angular/router';
 import { of } from 'rxjs';
 import { FirebaseTestingModule } from 'src/app/firebase-testing.module';
 import { CustomerService } from 'src/app/services/customer.service';
@@ -25,11 +29,11 @@ describe('CustomerDetailComponent', () => {
       imports: [
         FirebaseTestingModule,
         CustomerDetailComponent,
-        RouterTestingModule.withRoutes([
-          { path: 'customer', component: CustomerDetailComponent }
-        ]),
       ],
       providers: [
+        provideRouter([
+          { path: 'customer', component: CustomerDetailComponent },
+        ]),
         {
           provide: ActivatedRoute,
           useValue: {
