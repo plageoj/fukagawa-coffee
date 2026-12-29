@@ -5,16 +5,16 @@ jobs:
   build_and_preview:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: lts/*
           cache: npm
 
       - name: Cache build assets
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: .angular
           key: ${{ runner.os }}-ng-${{ hashFiles('src/**') }}
