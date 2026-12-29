@@ -1,9 +1,8 @@
-import { AsyncPipe, NgClass } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   Component,
-  EventEmitter,
-  Output,
   inject,
+  output,
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { MatGridList, MatGridTile } from '@angular/material/grid-list';
@@ -17,7 +16,7 @@ import { Item } from 'src/models/item.model';
   templateUrl: './item-selector.component.html',
   styleUrls: ['./item-selector.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [MatGridList, MatGridTile, NgClass, MatIcon, AsyncPipe],
+  imports: [MatGridList, MatGridTile, MatIcon, AsyncPipe],
 })
 export class ItemSelectorComponent {
   private readonly is = inject(ItemService);
@@ -25,7 +24,7 @@ export class ItemSelectorComponent {
   columns = Math.floor(window.innerWidth / 170).toString();
   items: Observable<Item[]>;
 
-  @Output() choose = new EventEmitter<Item>();
+  readonly choose = output<Item>();
 
   constructor() {
     this.items = this.is.list();

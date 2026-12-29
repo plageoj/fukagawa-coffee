@@ -5,6 +5,5 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   templateUrl: './member-list.component.html',
   styles: [],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: true,
 })
 export class MemberListComponent {}
