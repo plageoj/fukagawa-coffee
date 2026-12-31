@@ -35,7 +35,7 @@ Stock and order manager for Fukagawa Coffee Co.,Ltd. - an Angular application wi
 
 ### Deployment
 
-- Automatic deployment to Firebase Hosting on merge to `master` branch
+- Automatic deployment to Firebase Hosting on merge to `main` branch
 - Manual deployment via `npm run deploy` (requires firebase-tools)
 
 ### Code Generation
